@@ -5,24 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Swissôtel Youth Experience</title>
   <meta name="description" content="Открой для себя новое пространство отдыха, активности и вдохновения в Swissôtel Wellness Resort Alatau Almaty.">
-  <meta name="theme-color" content="#FBF8F2">
+  <meta name="theme-color" content="#FFF8F3">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Swissôtel Youth Experience">
   <meta property="og:description" content="Открой для себя новое пространство отдыха, активности и вдохновения в Swissôtel Wellness Resort Alatau Almaty.">
   <!-- После публикации замените на полный адрес: https://ваш-домен/images/home-hero.webp -->
   <meta property="og:image" content="images/home-hero.webp">
-  <meta property="og:image:width" content="1147">
-  <meta property="og:image:height" content="860">
+  <meta property="og:image:width" content="2000">
+  <meta property="og:image:height" content="1500">
   <meta property="og:image:alt" content="Отель в сумерках, аллея с клумбами и горы на фоне">
   <link rel="icon" href="data:,">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>
+    (function (root) {
+      root.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      root.classList.add('motion');
+      /* Заставка: один раз за визит и не при переходе сразу к разделу */
+      var seen = false;
+      try { seen = sessionStorage.getItem('intro'); sessionStorage.setItem('intro', '1'); } catch (e) {}
+      if (seen || location.hash) return;
+      root.classList.add('intro-on');
+      setTimeout(function () { root.classList.remove('intro-on'); }, 6000); /* страховка, если main.js не загрузился */
+    })(document.documentElement);
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=Unbounded:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+<div class="intro" aria-hidden="true">
+  <p class="intro__name"><span>SWISSÔTEL</span> <span>YOUTH</span> <span>EXPERIENCE</span></p>
+  <p class="intro__count">0</p>
+  <svg class="intro__wave" viewBox="0 0 1440 140" preserveAspectRatio="none"><path d="M0 -1V62C190 128 360 132 560 92C760 52 880 20 1060 52C1220 80 1320 116 1440 88V-1Z"/></svg>
+</div>
 
 <header class="header">
   <div class="header__in">
@@ -44,7 +62,7 @@
 
   <section class="home" id="home" aria-labelledby="home-title">
     <div class="hero">
-      <img class="hero__img" src="images/home-hero.webp" width="1147" height="860" fetchpriority="high" alt="Отель в сумерках: аллея с клумбами и огнями, ели и заснеженные горы на фоне">
+      <img class="hero__img" src="images/home-hero.webp" width="2000" height="1500" fetchpriority="high" alt="Отель в сумерках: аллея с клумбами и огнями, ели и заснеженные горы на фоне">
       <h1 class="hero__title" id="home-title">SWISSÔTEL YOUTH <span>EXPERIENCE</span></h1>
       <div class="hero__lead">
         <p class="hero__sub">Discover. Relax. Connect.</p>
@@ -62,17 +80,17 @@
 
     <div class="wrap trio">
       <div class="trio__item">
-        <div class="ph"><img src="images/home-relax.webp" width="357" height="281" loading="lazy" alt="Бассейн с белыми зонтами и лежаками, пальмы и светлая вилла"></div>
+        <div class="ph"><img src="images/home-relax.webp" width="868" height="683" loading="lazy" alt="Бассейн с белыми зонтами и лежаками, вокруг высокие пальмы"></div>
         <h2>Relax</h2>
         <p>Время для отдыха и восстановления.</p>
       </div>
       <div class="trio__item">
-        <div class="ph"><img src="images/home-move.webp" width="357" height="283" loading="lazy" alt="Тренажёрный зал с беговыми дорожками, круглыми светильниками и панорамными окнами"></div>
+        <div class="ph"><img src="images/home-move.webp" width="1200" height="945" loading="lazy" alt="Девушка делает боковую планку в тренажёрном зале"></div>
         <h2>Move</h2>
         <p>Спорт, движение и активность.</p>
       </div>
       <div class="trio__item">
-        <div class="ph"><img src="images/home-connect.webp" width="358" height="283" loading="lazy" alt="Компания друзей с напитками на деревянной террасе под плетёными лампами"></div>
+        <div class="ph"><img src="images/home-connect.webp" width="1200" height="945" loading="lazy" alt="Друзья чокаются яркими напитками за столом"></div>
         <h2>Connect</h2>
         <p>Новые впечатления и общение.</p>
       </div>
@@ -81,7 +99,7 @@
 
   <section class="about" id="about" aria-labelledby="about-title">
     <div class="wrap about__grid">
-      <div class="ph about__ph"><img src="images/about.webp" width="1200" height="686" loading="lazy" alt="Отель с высоты: длинное светлое здание среди зелёного леса у озера"></div>
+      <div class="ph about__ph"><img src="images/about.webp" width="2000" height="1143" loading="lazy" alt="Отель с высоты: длинное светлое здание среди зелёного леса у озера"></div>
       <div class="about__text">
         <h2 id="about-title">ABOUT US</h2>
         <p>Swissôtel объединяет сдержанную швейцарскую эстетику и современный комфорт. В основе философии бренда — vitality: баланс тела, разума и ритма жизни, вдохновлённый природой Альп.</p>
@@ -98,32 +116,32 @@
       </div>
       <div class="services__grid">
         <article class="service service--pool">
-          <div class="ph"><img src="images/service-pool.webp" width="1024" height="683" loading="lazy" alt="Открытый бассейн у белого здания с гранёным фасадом"></div>
-          <h3><span>01.</span> Swimming Pool</h3>
+          <div class="ph"><img src="images/service-pool.webp" width="1600" height="1067" loading="lazy" alt="Открытый бассейн с голубой водой среди деревьев"></div>
+          <h3><span>1.</span> Swimming Pool</h3>
           <p>Открой для себя пространство отдыха у воды. В отеле есть крытый и открытый бассейны. Открытый бассейн работает сезонно.</p>
           <p class="phrase">Отдых и расслабление.</p>
         </article>
         <article class="service service--spa">
-          <div class="ph"><img src="images/service-spa.webp" width="1147" height="860" loading="lazy" alt="Крытый бассейн с подсветкой под потолком-шатром, вдоль стены лежаки"></div>
-          <h3><span>02.</span> Pürovel Spa &amp; Sport</h3>
+          <div class="ph"><img src="images/service-spa.webp" width="1400" height="934" loading="lazy" alt="Свечи, белые полотенца и галька у светлой стены"></div>
+          <h3><span>2.</span> Pürovel Spa &amp; Sport</h3>
           <p>Пространство wellness, где представлены спа-процедуры, сауна, турецкий хаммам, парная и зоны отдыха.</p>
           <p class="phrase">Время уделить внимание себе.</p>
         </article>
         <article class="service service--gym">
-          <div class="ph"><img src="images/service-gym.webp" width="1200" height="750" loading="lazy" alt="Фитнес-зал: эллипсоиды, гребной тренажёр, синяя скамья и гири"></div>
-          <h3><span>03.</span> Fitness &amp; Gym</h3>
+          <div class="ph"><img src="images/service-gym.webp" width="1400" height="933" loading="lazy" alt="Ряд гантелей на стойке в светлом зале"></div>
+          <h3><span>3.</span> Fitness &amp; Gym</h3>
           <p>Современный фитнес-центр с оборудованием Technogym. Также представлены персональные тренировки и групповые занятия.</p>
           <p class="phrase">Активность в собственном ритме.</p>
         </article>
         <article class="service service--sport">
-          <div class="ph"><img src="images/service-sport.webp" width="1200" height="700" loading="lazy" alt="Красно-зелёный теннисный корт, за деревьями здание отеля"></div>
-          <h3><span>04.</span> Sport Activities</h3>
+          <div class="ph"><img src="images/service-sport.webp" width="1400" height="933" loading="lazy" alt="Двое друзей играют в баскетбол на открытой площадке"></div>
+          <h3><span>4.</span> Sport Activities</h3>
           <p>Возможности для спортивного досуга: теннисная, баскетбольная и футбольная площадки.</p>
           <p class="phrase">Больше движения и активности.</p>
         </article>
         <article class="service service--dining">
-          <div class="ph"><img src="images/service-dining.webp" width="764" height="763" loading="lazy" alt="Ресторан с круглыми столами, розово-бежевыми диванами и большими окнами"></div>
-          <h3><span>05.</span> Restaurants &amp; Dining</h3>
+          <div class="ph"><img src="images/service-dining.webp" width="1400" height="2087" loading="lazy" alt="Терраса ресторана со столиками и вьющейся зеленью"></div>
+          <h3><span>5.</span> Restaurants &amp; Dining</h3>
           <p>Познакомься с ресторанными пространствами отеля и разнообразием гастрономических предложений.</p>
           <p class="phrase">Новые вкусы и приятные встречи.</p>
         </article>
@@ -139,26 +157,26 @@
         <p class="youth__name">YOUTH EXPERIENCE</p>
         <h2 id="youth-title"><span>YOUR TIME.</span> <span>YOUR EXPERIENCE.</span></h2>
       </div>
-      <div class="ph youth__main"><img src="images/youth-main.webp" width="1024" height="683" loading="lazy" alt="Друзья смеются и отдыхают с напитками у бассейна"></div>
+      <div class="ph youth__main"><img src="images/youth-main.webp" width="2400" height="1601" loading="lazy" alt="Две подруги смеются на пледе у воды"></div>
 
       <article class="way">
-        <div class="ph way__ph way__ph--pass"><img src="images/youth-pass.webp" width="1024" height="1024" loading="lazy" alt="Кремовая wellness-карта с золотой полосой и лотосом"></div>
+        <div class="ph way__ph way__ph--pass"><img src="images/youth-pass.webp" width="2000" height="2000" loading="lazy" alt="Кремовая wellness-карта с золотой полосой и лотосом"></div>
         <div class="way__text">
-          <h3><span>01.</span> YOUTH WELLNESS PASS</h3>
+          <h3><span>1.</span> YOUTH WELLNESS PASS</h3>
           <p>Молодёжная карта, которая в рамках предлагаемой кампании может объединять специальные условия посещения выбранных wellness- и спортивных услуг отеля.</p>
         </div>
       </article>
       <article class="way way--flip">
-        <div class="ph way__ph way__ph--day"><img src="images/youth-day.webp" width="1200" height="750" loading="lazy" alt="Группа занимается йогой у бассейна, на фоне горы"></div>
+        <div class="ph way__ph way__ph--day"><img src="images/youth-day.webp" width="1800" height="1200" loading="lazy" alt="Девушка занимается йогой на дорожке среди пальм"></div>
         <div class="way__text">
-          <h3><span>02.</span> YOUTH WELLNESS DAY</h3>
+          <h3><span>2.</span> YOUTH WELLNESS DAY</h3>
           <p>Молодёжный день отдыха и активности, который может включать групповые занятия, знакомство с услугами wellness-центра и другие активности.</p>
         </div>
       </article>
       <article class="way">
-        <div class="ph way__ph way__ph--amb"><img src="images/youth-ambassador.webp" width="640" height="427" loading="lazy" alt="Пять девушек делают селфи среди пальм"></div>
+        <div class="ph way__ph way__ph--amb"><img src="images/youth-ambassador.webp" width="1800" height="1200" loading="lazy" alt="Две подруги делают селфи на пляже"></div>
         <div class="way__text">
-          <h3><span>03.</span> STUDENT AMBASSADOR</h3>
+          <h3><span>3.</span> STUDENT AMBASSADOR</h3>
           <p>Программа студенческих амбассадоров, которые будут рассказывать о возможностях отеля, создавать контент и делиться впечатлениями в социальных сетях.</p>
         </div>
       </article>
@@ -171,7 +189,7 @@
       <p class="events__tag">Мероприятия</p>
       <h2 id="events-title">MAKE EVERY MOMENT SPECIAL</h2>
       <div class="events__grid">
-        <div class="ph events__ph"><img src="images/events.webp" width="722" height="406" loading="lazy" alt="Большая группа занимается йогой на зелёном газоне"></div>
+        <div class="ph events__ph"><img src="images/events.webp" width="1800" height="1200" loading="lazy" alt="Группа молодых людей тренируется на улице вместе с инструктором"></div>
         <ul class="events__list">
           <li>
             <h3>Youth Wellness Day</h3>
@@ -256,7 +274,7 @@
         </div>
         <div>
           <dt>Телефон</dt>
-          <dd><a class="tel" href="tel:+77273910101">+7 (727) 391-01-01</a></dd>
+          <dd><a class="tel" href="tel:+77076280778">+7 707 628 0778</a></dd>
         </div>
         <!-- TODO: email -->
         <!--
