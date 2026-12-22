@@ -91,39 +91,6 @@
     }
   });
 
-  /* Слайдер программ: обычная прокрутка, стрелки её двигают */
-  var slides = document.querySelector('.slides');
-  var dashes = document.querySelectorAll('.dashes i');
-  var arrows = document.querySelectorAll('.arrows button');
-
-  function slideIndex() {
-    var step = slides.children[1].offsetLeft - slides.children[0].offsetLeft;
-    return Math.max(0, Math.min(dashes.length - 1, Math.round(slides.scrollLeft / step)));
-  }
-  function markSlide() {
-    var now = slideIndex();
-    dashes.forEach(function (d, i) { d.classList.toggle('is-on', i === now); });
-    arrows[0].disabled = now === 0;
-    arrows[1].disabled = now === dashes.length - 1;
-  }
-  arrows.forEach(function (button) {
-    button.addEventListener('click', function () {
-      var next = slides.children[slideIndex() + Number(button.dataset.step)];
-      if (next) slides.scrollTo({ left: next.offsetLeft - slides.children[0].offsetLeft, behavior: reduced.matches ? 'auto' : 'smooth' });
-    });
-  });
-  slides.addEventListener('scroll', markSlide, { passive: true });
-  markSlide();
-
-  /* Ссылка на программу листает и страницу, и слайдер */
-  document.querySelectorAll('.pick li a').forEach(function (a, i) {
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      slides.scrollTo({ left: slides.children[i].offsetLeft - slides.children[0].offsetLeft, behavior: 'auto' });
-      document.getElementById('youth').scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth' });
-    });
-  });
-
   /* Шапка и текущий раздел в меню */
   var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
   var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
@@ -227,8 +194,8 @@
   if (motion) {
     var titles = '.hero h1, main section > .wrap h2, .about h2';
     all(titles).forEach(function (el) { if (!el.closest('.pick')) { splitLetters(el); el.classList.add('letters'); pending.push(el); } });
-    prepare('.about__ph, .trio .ph', 'wipe');
-    prepare('.head p, .slides, .slides__nav, .say p, .card, .about__text p, .trio__text, .social__tag, .social__ideas li, .faq details, .contact__grid > div', 'rise');
+    prepare('.about__ph, .trio .ph, .slide .ph', 'wipe');
+    prepare('.head p, .youth__tag, .youth__lead, .slide__text, .say p, .card, .about__text p, .trio__text, .social__tag, .social__ideas li, .faq details, .contact__grid > div', 'rise');
     prepare('.hash', 'sweep');
     drifting = all('.about__ph, .trio .ph, .card .ph');
     drifting.forEach(function (el) { el.classList.add('drift'); });
