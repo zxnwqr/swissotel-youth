@@ -3,6 +3,10 @@
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  var words = document.documentElement.lang === 'en'
+    ? { menu: 'Menu', close: 'Close', copied: 'Copied' }
+    : { menu: 'Меню', close: 'Закрыть', copied: 'Скопировано' };
+
   /* Меню */
   var header = document.querySelector('.header');
   var burger = document.querySelector('.burger');
@@ -11,7 +15,7 @@
   function setMenu(open) {
     header.classList.toggle('is-open', open);
     burger.setAttribute('aria-expanded', String(open));
-    burger.querySelector('.burger__label').textContent = open ? 'Закрыть' : 'Меню';
+    burger.querySelector('.burger__label').textContent = open ? words.close : words.menu;
   }
   function isOpen() { return header.classList.contains('is-open'); }
 
@@ -69,7 +73,7 @@
   }
   function showCopied() {
     clearTimeout(timer);
-    note.textContent = 'Скопировано';
+    note.textContent = words.copied;
     note.classList.add('is-on');
     timer = setTimeout(function () {
       note.classList.remove('is-on');
@@ -134,6 +138,14 @@
       else a.removeAttribute('aria-current');
     });
   }
+
+  /* Другой язык открывается на том же разделе */
+  document.querySelectorAll('.lang a:not([aria-current])').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var here = nav.querySelector('[aria-current]');
+      a.hash = here ? here.hash : '';
+    });
+  });
 
   /* Движение при прокрутке */
   var root = document.documentElement;
