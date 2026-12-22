@@ -57,7 +57,12 @@ section, .slide { scroll-margin-top: calc(var(--header) - 1px); }
 .header.is-top:not(.is-open) { border-color: rgba(255, 255, 255, .22); background: transparent; color: #fff; }
 .header.is-top:not(.is-open) :focus-visible { outline-color: #fff; }
 .brand { display: inline-flex; align-items: center; min-height: 44px; font: 400 clamp(19px, 1.8vw, 25px)/1 var(--display); text-decoration: none; white-space: nowrap; }
-.header__tel { justify-self: end; display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.header__side { justify-self: end; display: flex; align-items: center; gap: clamp(12px, 2vw, 28px); }
+.lang { display: flex; }
+.lang a { display: grid; place-items: center; min-width: 42px; min-height: 44px; font-size: 14px; font-weight: 500; text-decoration: none; opacity: .72; }
+.lang a:hover { opacity: 1; }
+.lang a[aria-current] { opacity: 1; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.header__tel { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; }
 .header__tel:hover { text-decoration: underline; text-underline-offset: .3em; }
 .burger { justify-self: start; display: inline-flex; align-items: center; gap: 14px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 500 15px var(--text); cursor: pointer; }
 .burger__lines { position: relative; width: 22px; height: 14px; border-block: 1.5px solid; transition: border-color .2s; }
@@ -255,9 +260,12 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 @media (max-width: 639px) {
   body { padding-bottom: calc(66px + env(safe-area-inset-bottom)); background: var(--night); }
   .youth, .events { background: var(--sand); }
-  .header { grid-template-columns: 1fr auto; }
+  .header { grid-template-columns: 1fr auto auto; gap: 6px; }
+  .header__side { order: 0; }
+  .burger { order: 1; }
+  .lang a { min-width: 36px; font-size: 13px; }
   .header__tel, .burger__label { display: none; }
-  .brand { order: -1; }
+  .brand { order: -1; font-size: clamp(14.5px, 4.7vw, 19px); }
   .burger { justify-self: end; justify-content: center; width: 44px; }
   .cards, .news, .trio, .social__ideas { grid-template-columns: minmax(0, 1fr); }
   .card, .card:nth-child(n) { grid-column: auto; }
