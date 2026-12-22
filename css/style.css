@@ -149,20 +149,20 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .news .card--wide .card__text { justify-content: center; padding-inline: clamp(24px, 4vw, 60px); }
 .news .card--wide h3 { font-size: clamp(32px, 3.7vw, 54px); line-height: 1.1; }
 
-/* Фото от края до края */
-.about { display: grid; grid-template-columns: 1.15fr 1fr; background: var(--paper); }
-.about__ph { min-height: clamp(460px, 48vw, 720px); position: relative; }
+/* Об отеле и три настроения: отдельные карточки с воздухом между ними */
+main { background: var(--sand); }
+.about, .trio { width: calc(100% - 2 * var(--gutter)); max-width: calc(1440px - 2 * var(--gutter)); margin-inline: auto; }
+.about { display: grid; grid-template-columns: 1.15fr 1fr; overflow: hidden; border-radius: 36px; background: var(--paper); }
+.about__ph { min-height: clamp(440px, 42vw, 620px); position: relative; }
 .about__ph img { position: absolute; inset: 0; object-position: 32% 50%; }
-.about__text { align-self: center; max-width: 720px; padding: 56px clamp(24px, 6vw, 100px); }
+.about__text { align-self: center; max-width: 720px; padding: 48px clamp(24px, 4.5vw, 72px); }
 .about h2 { margin-bottom: 24px; }
 .about p { color: var(--muted); }
 .about p + p { margin-top: 16px; }
-.trio { display: grid; grid-template-columns: repeat(3, 1fr); }
-.trio .ph { aspect-ratio: 1; }
-.trio__text { padding: 30px clamp(20px, 3vw, 48px) 40px; }
-.trio__item:nth-child(1) { background: var(--sand); }
-.trio__item:nth-child(2) { background: var(--mist); }
-.trio__item:nth-child(3) { background: var(--sand); }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2vw, 28px); margin-block: clamp(40px, 5vw, 72px) var(--space); }
+.trio__item { overflow: hidden; border-radius: var(--radius); background: var(--paper); }
+.trio .ph { aspect-ratio: 4 / 3; }
+.trio__text { padding: 26px clamp(20px, 2vw, 30px) 30px; }
 .trio h3 { margin-bottom: 6px; font-size: clamp(30px, 3vw, 44px); }
 .trio p { color: var(--muted); }
 
@@ -172,7 +172,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .social__tag { margin-bottom: 8px; color: var(--gold); }
 .social h2 { font-size: clamp(27px, 2.6vw, 38px); }
 .social__hash { position: relative; margin-block: 14px 34px; }
-.hash { min-height: 48px; padding: 0; border: 0; background: none; color: var(--gold); font: 400 clamp(40px, 8vw, 122px)/1.08 var(--display); cursor: pointer; }
+.hash { min-height: 48px; padding: 0; border: 0; background: none; color: var(--gold); font: 400 clamp(40px, 6.9vw, 104px)/1.08 var(--display); cursor: pointer; }
 .hash:hover { color: #E6D0AB; }
 .copied { position: absolute; left: 50%; top: 100%; padding: 4px 16px; border-radius: 99px; background: #fff; color: var(--navy); font-size: 14px; font-weight: 500; opacity: 0; transform: translateX(-50%); transition: opacity .2s; pointer-events: none; }
 .copied.is-on { opacity: 1; }
@@ -270,7 +270,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
   .cards, .news, .trio, .social__ideas { grid-template-columns: minmax(0, 1fr); }
   .card, .card:nth-child(n) { grid-column: auto; }
   .card:nth-child(n) .ph { aspect-ratio: 4 / 3; }
-  .trio .ph { aspect-ratio: 5 / 4; }
+  .about { border-radius: 28px; }
   .social__ideas { gap: 10px; }
   .faq__a, .faq summary { padding-right: 44px; }
   /* Панель быстрых ссылок внизу экрана */
